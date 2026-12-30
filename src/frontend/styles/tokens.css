@@ -1,0 +1,45 @@
+/* Forest & Ivory: semantic colors, type and rhythm shared by every Ulang screen. */
+:root {
+  color-scheme: light;
+  --background: #F7F6F0; --surface: #FFFFFF; --surface-raised: #EEEFE7;
+  --text: #202923; --text-muted: #56665B; --border: #D8DED5;
+  --interactive: #174C3C; --on-interactive: #FFFFFF; --hover: #E8EEE4;
+  --focus: #397052; --disabled: #6C756E;
+  --success: #226246; --warning: #855B1B; --error: #A23432;
+  --rating-again: #A23432; --rating-hard: #855B1B; --rating-good: #174C3C; --rating-easy: #3F6750;
+  --chart: #174C3C; --chart-track: #E8EEE4; --accent: #E8B86D;
+  --shadow: 0 16px 48px #10271B1A; --backdrop: #10271BA6;
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+  --font-body: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-reading: Lora, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --text-small: .875rem; --text-body: 1rem; --text-title: clamp(1.75rem,4vw,2.25rem);
+  --radius: .75rem; --radius-small: .5rem; --duration: 160ms;
+  /* Compatibility aliases keep earlier modules on the same semantic palette. */
+  --ink: var(--text); --muted: var(--text-muted); --line: var(--border);
+  --green: var(--interactive); --paper: var(--background); --soft: var(--hover);
+  --danger: var(--error); --font: var(--font-body);
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --background: #101B17; --surface: #192A23; --surface-raised: #20362C;
+  --text: #E9F1EB; --text-muted: #AABDB1; --border: #3D5648;
+  --interactive: #A8CFAF; --on-interactive: #101B17; --hover: #20362C;
+  --focus: #D5B879; --disabled: #AABDB1;
+  --success: #A8CFAF; --warning: #E8B86D; --error: #F3A5A1;
+  --rating-again: #F3A5A1; --rating-hard: #E8B86D; --rating-good: #A8CFAF; --rating-easy: #B9D2BE;
+  --chart: #A8CFAF; --chart-track: #20362C; --shadow: 0 16px 48px #00000030;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    color-scheme: dark;
+    --background: #101B17; --surface: #192A23; --surface-raised: #20362C;
+    --text: #E9F1EB; --text-muted: #AABDB1; --border: #3D5648;
+    --interactive: #A8CFAF; --on-interactive: #101B17; --hover: #20362C;
+    --focus: #D5B879; --disabled: #AABDB1;
+    --success: #A8CFAF; --warning: #E8B86D; --error: #F3A5A1;
+    --rating-again: #F3A5A1; --rating-hard: #E8B86D; --rating-good: #A8CFAF; --rating-easy: #B9D2BE;
+    --chart: #A8CFAF; --chart-track: #20362C; --shadow: 0 16px 48px #00000030;
+  }
+}

@@ -1,0 +1,45 @@
+# Credentials, deployment settings and local state
+.dev.vars*
+!/.dev.vars.example
+.env*
+!/.env.example
+.wrangler/
+.openai/
+.local/
+wrangler.jsonc
+wrangler.json
+wrangler.toml
+.npmrc
+*.pem
+*.p12
+*.pfx
+*.key
+*.jwk
+*.har
+
+# Local data and personal exports. Track only numbered migrations.
+*.sqlite*
+*.db
+*.db-*
+*.sql
+!/drizzle/[0-9][0-9][0-9][0-9]_*.sql
+*.sql.gz
+*.csv
+*.tsv
+*.jsonl
+*backup*.json
+*export*.json
+ulang-*.json
+recall-*.json
+backups/
+exports/
+*.zip
+
+# Generated files and editor state
+dist/
+node_modules/
+coverage/
+*.log
+.DS_Store
+.vscode/
+.idea/

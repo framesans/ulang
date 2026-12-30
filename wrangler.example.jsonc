@@ -1,0 +1,21 @@
+{
+	"name": "recall-flashcards",
+	"main": "dist/server/index.js",
+	"compatibility_date": "2026-12-01",
+	// Protect this hostname with Cloudflare Access. The Worker verifies the Access JWT.
+	"workers_dev": true,
+	"preview_urls": false,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "recall",
+			"database_id": "REPLACE_ME",
+			"migrations_dir": "drizzle"
+		}
+	],
+	"vars": {
+		"OPENAI_MODEL": "REPLACE_ME",
+		"ACCESS_TEAM_DOMAIN": "REPLACE_ME.cloudflareaccess.com",
+		"ACCESS_AUD": "REPLACE_ME"
+	}
+}

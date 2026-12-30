@@ -1,0 +1,251 @@
+<!doctype html>
+<!-- Defines Ulang’s screens and accessible dialogs; behavior lives in native modules. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ulang — Language flashcards</title>
+<meta name="description" content="Learn. Repeat. Remember. A calm place for your language learning.">
+<meta name="theme-color" content="#F7F6F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101B17" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Ulang">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/assets/brand/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/styles/tokens.css">
+<link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-header"><a class="brand" href="/" data-route><img class="brand-symbol" src="/assets/brand/stacked-u.svg" width="36" height="36" alt=""><span class="brand-copy"><strong>Ulang</strong><span>Learn. Repeat. Remember.</span></span></a>
+<nav id="navigation" aria-label="Main navigation">
+<a href="/" data-route data-nav="home"><span data-icon="home"></span>Today</a>
+<a href="/decks" data-route data-nav="decks"><span data-icon="decks"></span>Decks</a>
+<button id="create-menu" data-nav="create"><span data-icon="create"></span>Create</button>
+<a href="/practice" data-route data-nav="practice"><span data-icon="practice"></span>Practice</a>
+<a href="/insights" data-route data-nav="insights"><span data-icon="insights"></span>Insights</a>
+</nav>
+<a href="/settings" class="settings-link" data-route data-nav="settings" aria-label="Settings" title="Settings"><span data-icon="settings"></span><span class="settings-text">Settings</span></a>
+</header>
+<main id="main" tabindex="-1">
+<div id="library-heading" hidden>
+<p class="eyebrow">YOUR VOCABULARY</p><h1>Decks</h1>
+<p class="intro">A place for every word you want to remember.</p>
+</div>
+<div id="study-heading" class="study-page" hidden>
+<a id="back-to-deck" class="back-link" href="/decks" data-route>← Exit session</a>
+<h1>Scheduled review (SRS)</h1>
+<p id="study-deck" class="intro"></p>
+</div>
+<div id="build-update" class="update-notice" hidden role="status"><span>A new build is ready. Finish your session, then refresh.</span><button id="reload-build">Refresh app</button></div>
+<p id="notice" role="status"></p>
+<button id="sign-in-again" hidden>Sign in again (opens a new tab)</button>
+<button id="retry" hidden>Retry loading</button>
+<section id="home-page" hidden aria-label="Today"></section>
+<section id="practice-page" hidden aria-label="Unscheduled practice"></section>
+<section id="insights-page" hidden aria-label="Learning insights"></section>
+<section id="settings-page" hidden aria-label="Settings"></section>
+<div class="layout" id="library" hidden>
+<aside id="deck-browser" class="panel" aria-labelledby="decks-title">
+<div class="bar"><h2 id="decks-title">Decks</h2><button id="new-deck">New deck</button></div>
+<label class="sr-only" for="deck-search">Search decks</label><input id="deck-search" type="search" placeholder="Find a deck…">
+<label class="sr-only" for="deck-sort">Sort decks</label><select id="deck-sort"><option value="name">Name</option><option value="recent">Recently studied</option><option value="due">Due now</option></select>
+<a href="/decks?scope=all" data-route class="button-link global-vocab-link">Search all vocabulary</a>
+<ul id="decks"></ul>
+<p id="no-decks">Create a deck to start adding cards.</p>
+</aside>
+<section id="deck-detail" class="panel" aria-labelledby="deck-title">
+<a href="/decks" data-route class="mobile-back">← All decks</a>
+<div class="bar">
+<div class="deck-heading">
+<h2 id="deck-title">Cards</h2>
+<button class="deck-icon" type="button" id="rename-deck" aria-label="Rename deck" title="Rename deck" hidden>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m15 5 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z"/>
+</svg>
+</button>
+
+</div>
+<div class="actions deck-actions">
+<button id="study" disabled>Study</button><a id="deck-practice" class="button-link" href="/practice" data-route>Practice</a><button id="import-cards" disabled>Import</button><button class="primary" id="add" disabled>Add card</button>
+</div>
+</div>
+<details id="deck-options" class="deck-options" hidden><summary>Deck actions</summary><div class="actions"><button id="deck-export">Export vocabulary</button><button class="danger" type="button" id="delete-deck" aria-label="Delete deck" title="Delete deck" >
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/>
+</svg>Delete deck
+</button></div></details>
+<p id="deck-languages" class="muted"></p>
+<label class="sr-only" for="search">Search vocabulary</label><input id="search" type="search" maxlength="200" placeholder="Search vocabulary…">
+<button id="global-search" class="quiet">Search all decks</button>
+<div id="selection" hidden>
+<p id="selection-count" role="status"></p>
+<div class="actions"><button id="clear-selection">Clear</button><button id="move" aria-describedby="move-help">Move to…</button></div>
+<p id="move-help"></p>
+</div>
+<p id="empty"></p>
+<ul id="cards"></ul><button id="more-cards" hidden>Load more cards</button>
+</section>
+</div>
+<section id="study-page" class="panel study-page" aria-label="Study session" hidden>
+<p id="position" aria-live="polite" tabindex="-1"></p>
+<progress id="study-progress" max="1" value="0" aria-label="Session progress"></progress>
+<div class="bar"><button id="study-audio" aria-label="Play pronunciation (A)">Play pronunciation</button><button id="study-slow" class="quiet">Slow</button><button id="study-stop" class="quiet">Stop audio</button><button id="study-edit" class="quiet">Edit card</button></div>
+<div id="study-card" class="study-card" tabindex="0" aria-label="Card prompt. Press Space to show answer.">
+<p id="study-language" class="eyebrow"></p>
+<div id="prompt" class="card-text"></div>
+<div id="answer" class="card-text" aria-live="polite" hidden></div>
+</div>
+<div class="actions">
+<button class="primary" id="reveal">Show answer</button><button class="primary" id="next" hidden>Next</button><button id="shuffle" hidden>Shuffle</button>
+</div>
+<div class="study-ratings" id="study-ratings" aria-label="Rate your answer" role="group" hidden>
+<button type="button" id="rate-again">Again<span id="interval-again"></span></button>
+<button type="button" id="rate-hard">Hard<span id="interval-hard"></span></button>
+<button type="button" id="rate-good" class="primary">Good<span id="interval-good"></span></button>
+<button type="button" id="rate-easy">Easy<span id="interval-easy"></span></button>
+</div>
+<div id="study-complete" hidden>
+<div id="session-summary"></div><p id="study-next-due"></p>
+<div class="actions"><a href="/" data-route class="link">Return home</a><a href="/practice?mode=flashcards&amp;difficult=true" data-route class="button-link">Practice difficult words</a></div>
+<button id="resume-study">Refresh reviews</button>
+<button type="button" id="practice">Practice anyway</button>
+</div>
+<div class="actions"><button id="retry-review" hidden>Retry pending review</button><button id="undo-review" hidden>Undo last review (U)</button><button id="refresh-study" hidden>Refresh session</button></div>
+</section>
+</main>
+<dialog id="create-dialog" aria-labelledby="create-title">
+<div class="bar"><h2 id="create-title">Create or import</h2><button data-close aria-label="Close create menu">Close</button></div>
+<label>Deck<select id="create-deck"></select></label>
+<div class="action-sheet">
+<button id="create-card">Add card<span>A word or phrase, in your own words</span></button>
+<button id="create-new-deck">Create deck<span>Organize a language or topic</span></button>
+<button id="create-import">Import vocabulary<span>Generate from text or a topic, then review before saving</span></button>
+<button id="create-csv">Import CSV<span>Bring in a vocabulary list</span></button>
+<button id="create-restore">Restore JSON backup<span>Preview and merge through Data Management</span></button>
+</div><p id="create-help" class="muted"></p>
+</dialog>
+<dialog id="deck-dialog" aria-labelledby="deck-dialog-title">
+<form id="deck-form">
+<h2 id="deck-dialog-title">New deck</h2>
+<label>Deck name<input name="name" required maxlength="80" placeholder="e.g. Travel phrases"></label>
+<label>Learning language<select name="source_lang" required></select></label>
+<label>Translation language<select name="target_lang" required></select></label>
+<p class="error" role="alert"></p>
+<div class="actions"><button class="primary">Create deck</button><button type="button" data-close>Cancel</button></div>
+</form>
+</dialog>
+<dialog id="rename-dialog" aria-labelledby="rename-dialog-title">
+<form id="rename-form">
+<h2 id="rename-dialog-title">Rename deck</h2>
+<label>Deck name<input name="name" required maxlength="80" autofocus></label>
+<p class="error" role="alert"></p>
+<div class="actions"><button class="primary">Save name</button><button type="button" data-close>Cancel</button></div>
+</form>
+</dialog>
+<dialog id="card-dialog" aria-labelledby="card-dialog-title">
+<form id="card-form">
+<h2 id="card-dialog-title">Add card</h2>
+<label>Front<textarea name="front" required maxlength="4000" placeholder="Word, sentence, or prompt"></textarea></label>
+<label>Back<textarea name="back" required maxlength="4000" placeholder="Answer, translation, or example"></textarea></label>
+<label>Example (optional)<textarea name="example" maxlength="4000"></textarea></label>
+<label>Example translation (optional)<textarea name="example_translation" maxlength="4000"></textarea></label>
+<label>Note (optional)<textarea name="note" maxlength="4000"></textarea></label>
+<label id="card-deck-field" hidden>Deck<select name="target_deck_id" disabled></select></label>
+<p class="error" role="alert"></p>
+<div class="actions"><button class="primary">Save card</button><button type="button" class="danger" id="delete-card" hidden>Delete card</button><button type="button" data-close>Cancel</button></div>
+</form>
+</dialog>
+<dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-summary">
+<h2 id="confirm-title"></h2>
+<p id="confirm-summary"></p>
+<ul id="confirm-cards" hidden></ul>
+<label id="destination-field" hidden>Destination deck<select id="destination"></select></label>
+<p id="confirm-error" class="error" role="alert"></p>
+<div class="actions">
+<button type="button" id="confirm-action"></button>
+<button type="button" id="refresh-confirmation" hidden>Refresh library</button>
+<button type="button" id="cancel-confirmation" data-close autofocus>Cancel</button>
+</div>
+</dialog>
+<dialog id="import-dialog" aria-labelledby="import-title">
+<h2 id="import-title" tabindex="-1">AI vocabulary</h2>
+<form id="import-generate-form">
+<label>Destination deck<select id="import-destination" required></select></label>
+<p id="import-languages" class="small"></p>
+<label>Generate vocabulary<select id="import-mode"><option value="text">From text</option><option value="topic">From topic</option></select></label>
+<p id="import-mode-description"></p>
+<label id="import-text-field">Source text<textarea id="import-text" required aria-describedby="import-counter"></textarea></label>
+<label id="import-topic-field" hidden>Topic<input id="import-topic" maxlength="300" aria-describedby="import-counter"></label>
+<div id="import-topic-examples" class="topic-examples" hidden></div>
+<p id="import-counter"></p>
+<div class="form-grid">
+<label>Vocabulary count<input type="number" id="import-count" min="1" step="1" required></label>
+<label>CEFR level<select id="import-level" required></select></label>
+<label>Vocabulary type<select id="import-type"></select></label>
+<label>Quality<select id="import-quality"><option value="standard">Standard</option><option value="enhanced">Enhanced — extra AI review</option></select></label>
+</div>
+<p id="import-quality-help" class="small">Standard uses deterministic checks. Enhanced adds AI review and may consume additional OpenAI API credits.</p>
+<label>Additional learning context (optional)<textarea id="import-context" maxlength="800" rows="2"></textarea></label>
+<p class="small">Generation uses your server's configured OpenAI model. Drafts are never saved automatically. Local pronunciation does not use OpenAI credits.</p>
+<div class="actions"><button class="primary" id="import-generate" disabled>Generate preview</button><button type="button" id="import-return" hidden>Return to existing drafts</button><button type="button" id="import-new-request" hidden>New generation request (uses API credits)</button></div>
+</form>
+<form id="import-review-form" hidden>
+<p id="import-summary" role="status"></p><p id="import-selected-count"></p>
+<div class="actions"><button type="button" id="import-toggle">Select all</button><button type="button" id="import-deselect">Deselect all</button><button type="button" id="import-recheck">Recheck destination (no AI)</button></div>
+<ol id="import-review"></ol>
+<div class="actions">
+<button type="button" id="import-back">Generation options</button>
+<button class="primary" id="import-save" disabled>Save selected cards</button>
+</div>
+</form>
+<p id="import-status" role="status"></p>
+<p id="import-error" class="error" role="alert"></p>
+<button type="button" id="import-cancel" data-close>Cancel</button>
+</dialog>
+<dialog id="data-dialog" aria-labelledby="data-title">
+<h2 id="data-title">Data management</h2>
+<p>Full v2 backups preserve vocabulary, schedules, scheduled reviews, practice history and learning preferences. Downloaded files contain unencrypted personal learning data.</p>
+<div class="actions">
+<button type="button" id="export-json">Export full backup (v2 JSON Lines)</button>
+<button type="button" id="template-csv">Download CSV template</button>
+</div>
+<label>CSV export deck<select id="export-deck"></select></label>
+<p>CSV exports vocabulary and notes only. Spreadsheet-safe escaping may add an apostrophe to formula-like text.</p>
+<button type="button" id="export-csv">Export CSV</button>
+<hr>
+<label>Restore or import<select id="data-format"><option value="v2">Recover full v2 backup (JSON Lines)</option><option value="json">Merge legacy v1 backup (JSON)</option><option value="csv">Import CSV</option></select></label>
+<label id="import-deck-field" hidden>CSV destination<select id="data-target"></select></label>
+<label>Backup file<input type="file" id="data-file" accept=".jsonl,application/x-ndjson"></label>
+<p>Full v2 recovery requires an empty library and practice history, with a 128 MiB / 5,000-page limit. Legacy v1/CSV merge keeps its 512 KiB / 1,000-card limit. Existing records are preserved.</p>
+<button type="button" id="data-preview">Preview import</button>
+<section id="data-review" hidden aria-labelledby="data-review-title">
+<h3 id="data-review-title">Import preview</h3>
+<div id="data-summary"></div>
+<ul id="data-errors"></ul>
+<label class="data-confirm"><input type="checkbox" id="data-confirm"> I reviewed the preview and want to apply this import.</label>
+<button type="button" id="data-restore" class="primary" disabled>Confirm merge</button>
+</section>
+<p id="data-status" role="status"></p>
+<p id="data-error" class="error" role="alert"></p>
+<section id="data-transfer" hidden aria-labelledby="data-transfer-title">
+<h3 id="data-transfer-title">Pending full recovery</h3>
+<p id="transfer-status" role="status"></p>
+<div class="actions"><button type="button" id="transfer-resume">Resume recovery</button><button type="button" id="transfer-cancel">Cancel transfer</button><button type="button" id="transfer-pause" hidden>Pause after this step</button></div>
+</section>
+<section id="practice-history-panel" aria-labelledby="practice-history-title">
+<h3 id="practice-history-title">Practice history</h3>
+<p>Stores exercise outcomes and mistake categories, not typed answers or recordings. Self-assessment and completed exposure are separate from automatic grading. Scheduled reviews and their schedules are separate.</p>
+<div class="actions"><button type="button" id="history-sessions">View sessions</button><button type="button" id="history-load">View practice history</button><button type="button" id="history-mistakes">View mistakes</button><button type="button" id="history-export">Export practice history</button></div>
+<p id="history-status" role="status"></p><div id="history-items"></div><button type="button" id="history-more" hidden>Load more</button>
+<details><summary>Clear practice history</summary><p>This deletes all practice sessions and attempts on your account. Vocabulary, scheduled reviews and schedules remain unchanged. Other open practice tabs should be closed first.</p>
+<label>Type CLEAR PRACTICE HISTORY<input id="history-confirm" autocomplete="off"></label><button type="button" id="history-clear" class="danger">Clear practice history</button></details>
+</section>
+<button type="button" id="data-close" data-close>Close</button>
+</dialog>
+<button id="data-management" hidden>Data management</button>
+<script type="module" src="/scripts/main.js"></script>
+</body>
+</html>

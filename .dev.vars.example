@@ -1,0 +1,11 @@
+# Copy this file to .dev.vars and fill in your OpenAI credentials.
+OPENAI_API_KEY=
+OPENAI_MODEL=
+
+# Optional: disable Enhanced review, or explicitly choose its model.
+# An empty verification model uses OPENAI_MODEL. Never switch models automatically.
+AI_ENHANCED_ENABLED=true
+OPENAI_VERIFY_MODEL=
+
+# Enables the loopback development identity.
+DEV_AUTH_USER=dev@example.com
